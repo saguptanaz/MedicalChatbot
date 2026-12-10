@@ -1,15 +1,14 @@
+
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard - AI Medical Assistant</title>
+    <title>Dashboard - CarePal AI Medical Assistant</title>
 
     <style>
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -22,12 +21,9 @@
             color: #173f63;
         }
 
-        /* =========================
-           NAVBAR
-           ========================= */
-
+        /* NAVBAR */
         .navbar {
-            height: 72px;
+            min-height: 72px;
             background: white;
             display: flex;
             align-items: center;
@@ -49,45 +45,41 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
+        }
+
+        .profile-link,
+        .logout {
+            text-decoration: none;
+            font-weight: bold;
         }
 
         .profile-link {
-            text-decoration: none;
             color: #173f63;
-            font-weight: bold;
-        }
-
-        .profile-link:hover {
-            color: #168dcc;
         }
 
         .logout {
-            text-decoration: none;
             color: #168dcc;
-            font-weight: bold;
         }
 
+        .profile-link:hover,
         .logout:hover {
-            color: #117bb4;
+            color: #087bb4;
         }
 
-        /* =========================
-           MAIN
-           ========================= */
-
+        /* MAIN CONTAINER */
         .container {
-            width: 84%;
-            max-width: 1200px;
-            margin: 50px auto;
+            width: 88%;
+            max-width: 1350px;
+            margin: 45px auto;
         }
 
         .welcome {
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
 
         .welcome h1 {
-            font-size: 38px;
+            font-size: 36px;
             margin-bottom: 10px;
             color: #173f63;
         }
@@ -96,86 +88,94 @@
             color: #168dcc;
         }
 
-        .welcome h1 .dashboard-text {
-            color: #173f63;
-        }
-
         .welcome p {
             color: #607d95;
-            font-size: 17px;
+            font-size: 16px;
+            line-height: 1.6;
         }
 
-        /* =========================
-           CARDS
-           ========================= */
-
+        /* FOUR FEATURE CARDS */
         .cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
         }
 
         .card {
             background: white;
-            padding: 32px;
+            padding: 25px 22px;
             border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(24, 92, 130, 0.10);
+            box-shadow: 0 8px 25px rgba(24, 92, 130, 0.09);
             border: 1px solid #e5f2f9;
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(24, 92, 130, 0.16);
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(24, 92, 130, 0.15);
+            border-color: #b9e5f8;
         }
 
         .icon {
-            width: 58px;
-            height: 58px;
+            width: 55px;
+            height: 55px;
             border-radius: 15px;
             background: #e8f7ff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 27px;
             margin-bottom: 20px;
         }
 
         .card h2 {
-            font-size: 22px;
+            font-size: 19px;
             margin-bottom: 12px;
             color: #173f63;
+            line-height: 1.35;
         }
 
         .card p {
             color: #647f94;
-            line-height: 1.6;
-            margin-bottom: 25px;
+            line-height: 1.65;
+            font-size: 14px;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        /* BUTTONS */
+        .btn,
+        .btn-outline {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.2s;
+            align-self: flex-start;
         }
 
         .btn {
-            display: inline-block;
-            text-decoration: none;
             background: #168dcc;
             color: white;
-            padding: 12px 22px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.2s;
+            border: 2px solid #168dcc;
         }
 
         .btn:hover {
             background: #117bb4;
+            border-color: #117bb4;
         }
 
         .btn-outline {
-            display: inline-block;
-            text-decoration: none;
+            background: white;
             border: 2px solid #168dcc;
             color: #168dcc;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: bold;
         }
 
         .btn-outline:hover {
@@ -183,58 +183,75 @@
             color: white;
         }
 
-        /* =========================
-           DISCLAIMER
-           ========================= */
-
+        /* DISCLAIMER */
         .disclaimer {
-            margin-top: 35px;
+            margin-top: 32px;
             background: #fff8e8;
             border-left: 5px solid #f0b429;
             padding: 18px 20px;
             border-radius: 8px;
             color: #725b28;
-            line-height: 1.5;
+            line-height: 1.6;
             font-size: 14px;
         }
 
-        /* =========================
-           RESPONSIVE
-           ========================= */
-
-        @media (max-width: 850px) {
+        /* TABLET */
+        @media (max-width: 1100px) {
+            .container {
+                width: 92%;
+            }
 
             .cards {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
 
-            .welcome h1 {
-                font-size: 30px;
-            }
-
+        /* MOBILE */
+        @media (max-width: 600px) {
             .navbar {
-                padding: 0 5%;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-right {
+                gap: 13px;
+                font-size: 13px;
             }
 
             .container {
                 width: 90%;
+                margin: 30px auto;
             }
 
-            .nav-right {
-                gap: 10px;
+            .welcome h1 {
+                font-size: 27px;
+                line-height: 1.3;
+            }
+
+            .welcome p {
+                font-size: 14px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                padding: 25px;
             }
         }
-
     </style>
 </head>
 
-
 <body>
 
-<!-- =========================
-     NAVBAR
-     ========================= -->
-
+<!-- NAVBAR -->
 <nav class="navbar">
 
     <div class="logo">
@@ -256,27 +273,17 @@
 </nav>
 
 
-<!-- =========================
-     MAIN CONTENT
-     ========================= -->
-
+<!-- MAIN CONTENT -->
 <div class="container">
 
     <div class="welcome">
 
         <h1>
-
             Welcome,
-
-            <span class="user-name"
-                  th:text="${session.userName}">
+            <span class="user-name" th:text="${session.userName}">
                 User
             </span>
-
-            <span class="dashboard-text">
-                to your Health Dashboard
-            </span>
-
+            to your Health Dashboard
         </h1>
 
         <p>
@@ -287,24 +294,15 @@
     </div>
 
 
-    <!-- =========================
-         FEATURE CARDS
-         ========================= -->
-
+    <!-- FEATURE CARDS -->
     <div class="cards">
 
-
-        <!-- AI CHAT -->
-
+        <!-- AI MEDICAL CHAT -->
         <div class="card">
 
-            <div class="icon">
-                🤖
-            </div>
+            <div class="icon">🤖</div>
 
-            <h2>
-                AI Medical Chat
-            </h2>
+            <h2>AI Medical Chat</h2>
 
             <p>
                 Ask health-related questions and receive general
@@ -319,16 +317,11 @@
 
 
         <!-- ML SYMPTOM CHECKER -->
-
         <div class="card">
 
-            <div class="icon">
-                🧠
-            </div>
+            <div class="icon">🧠</div>
 
-            <h2>
-                ML Symptom Checker
-            </h2>
+            <h2>ML Symptom Checker</h2>
 
             <p>
                 Select your symptoms and get an educational prediction
@@ -343,16 +336,11 @@
 
 
         <!-- CHAT HISTORY -->
-
         <div class="card">
 
-            <div class="icon">
-                📋
-            </div>
+            <div class="icon">📋</div>
 
-            <h2>
-                Chat History
-            </h2>
+            <h2>Chat History</h2>
 
             <p>
                 View your previous conversations and review the
@@ -365,21 +353,42 @@
 
         </div>
 
+
+        <!-- AI PRESCRIPTION SCANNER -->
+        <div class="card">
+
+            <div class="icon">📄</div>
+
+            <h2>AI Prescription Scanner</h2>
+
+            <p>
+                Upload your doctor's prescription and let AI extract
+                medicine names, dosage and written instructions
+                in an organized format.
+            </p>
+
+            <a href="/prescription" class="btn">
+                Scan Prescription →
+            </a>
+
+        </div>
+
     </div>
 
 
-    <!-- =========================
-         DISCLAIMER
-         ========================= -->
-
+    <!-- MEDICAL DISCLAIMER -->
     <div class="disclaimer">
 
         ⚕️ <strong>Medical Disclaimer:</strong>
 
         This application provides general educational health information
         and ML-based predictions only. It does not provide a medical
-        diagnosis or replace professional medical advice. Please consult
+        diagnosis or replace professional medical advice. Always consult
         a qualified healthcare professional for medical concerns.
+
+        Prescription scanning is intended to help read and organize
+        prescription information. Always confirm medicines and dosage
+        with your doctor or pharmacist.
 
     </div>
 

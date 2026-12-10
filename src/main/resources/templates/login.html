@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login - AI Medical Chatbot</title>
 
     <style>
@@ -21,11 +22,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .container {
             width: 900px;
-            max-width: 92%;
+            max-width: 100%;
             min-height: 540px;
             background: white;
             border-radius: 24px;
@@ -134,8 +136,6 @@
             right: 12px;
             top: 50%;
             transform: translateY(-50%);
-            width: auto;
-            margin: 0;
             padding: 5px;
             background: transparent;
             color: #087ee8;
@@ -146,10 +146,7 @@
 
         .show-password:hover {
             background: transparent;
-            color: #066ac5;
         }
-
-        /* FORGOT PASSWORD */
 
         .forgot-password {
             display: block;
@@ -164,7 +161,6 @@
 
         .forgot-password:hover {
             text-decoration: underline;
-            color: #066ac5;
         }
 
         .login-btn {
@@ -185,34 +181,26 @@
             background: #066ac5;
         }
 
-        .login-btn:disabled {
-            background: #9bbdcc;
-            cursor: not-allowed;
-        }
-
-        .error-message {
-            display: none;
-            margin-bottom: 18px;
-            padding: 12px;
-            background: #fff0f0;
-            color: #d9534f;
-            border-left: 4px solid #d9534f;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        /* SUCCESS MESSAGE */
-
+        .error-message,
         .success-message {
             display: none;
             margin-bottom: 18px;
             padding: 13px;
-            background: #e8f8ee;
-            color: #187a3d;
-            border-left: 4px solid #28a745;
             border-radius: 6px;
             font-size: 14px;
             line-height: 1.5;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            color: #d9534f;
+            border-left: 4px solid #d9534f;
+        }
+
+        .success-message {
+            background: #e8f8ee;
+            color: #187a3d;
+            border-left: 4px solid #28a745;
         }
 
         .register-text {
@@ -254,10 +242,6 @@
             font-weight: bold;
         }
 
-        .admin-login a:hover {
-            text-decoration: underline;
-        }
-
         .home-link {
             display: block;
             text-align: center;
@@ -266,6 +250,7 @@
         }
 
         @media (max-width: 700px) {
+
             .container {
                 flex-direction: column;
             }
@@ -298,7 +283,7 @@
 
 <div class="container">
 
-    <!-- LEFT SIDE -->
+    <!-- LEFT SECTION -->
 
     <div class="left-section">
 
@@ -325,7 +310,7 @@
 
     </div>
 
-    <!-- RIGHT SIDE -->
+    <!-- RIGHT SECTION -->
 
     <div class="right-section">
 
@@ -335,27 +320,30 @@
             Login to access your medical assistant
         </p>
 
-        <!-- SUCCESS MESSAGE -->
+        <!-- PASSWORD RESET SUCCESS -->
 
         <div id="successMessage"
              class="success-message"
-             role="status"
-             aria-live="polite">
+             role="status">
 
             ✓ Password updated successfully!
             Please login with your new password.
 
         </div>
 
-        <!-- ERROR MESSAGE -->
+        <!-- LOGIN ERROR -->
 
-        <div id="errorMessage" class="error-message">
+        <div id="errorMessage"
+             class="error-message"
+             role="alert">
+
             Invalid email or password.
+
         </div>
 
         <!-- LOGIN FORM -->
 
-        <form id="loginForm">
+        <form action="/api/users/login" method="post">
 
             <div class="input-group">
 
@@ -366,6 +354,7 @@
                         id="email"
                         name="email"
                         placeholder="Enter your email"
+                        autocomplete="email"
                         required>
 
             </div>
@@ -381,6 +370,7 @@
                             id="password"
                             name="password"
                             placeholder="Enter your password"
+                            autocomplete="current-password"
                             required>
 
                     <button
@@ -388,25 +378,23 @@
                             class="show-password"
                             id="toggleBtn"
                             onclick="togglePassword()">
+
                         👁️
+
                     </button>
 
                 </div>
 
             </div>
 
-            <!-- FORGOT PASSWORD LINK -->
+            <a href="/forgot-password"
+               class="forgot-password">
 
-            <a href="/forgot-password" class="forgot-password">
                 Forgot Password?
+
             </a>
 
-            <!-- LOGIN BUTTON -->
-
-            <button
-                    type="submit"
-                    class="login-btn"
-                    id="loginButton">
+            <button type="submit" class="login-btn">
                 Login
             </button>
 
@@ -448,18 +436,7 @@
 
 <script>
 
-    // PASSWORD RESET SUCCESS NOTIFICATION
-
-    const params = new URLSearchParams(window.location.search);
-
-    const successMessage =
-        document.getElementById("successMessage");
-
-    if (params.get("passwordReset") === "success") {
-        successMessage.style.display = "block";
-    }
-
-    // SHOW / HIDE PASSWORD
+    // Show / Hide Password
 
     function togglePassword() {
 
@@ -482,81 +459,22 @@
         }
     }
 
-    // LOGIN
+    // URL Messages
 
-    document
-        .getElementById("loginForm")
-        .addEventListener("submit", async function(event) {
+    const params =
+        new URLSearchParams(window.location.search);
 
-            event.preventDefault();
+    if (params.get("passwordReset") === "success") {
 
-            const email =
-                document.getElementById("email").value.trim();
+        document.getElementById("successMessage")
+            .style.display = "block";
+    }
 
-            const password =
-                document.getElementById("password").value;
+    if (params.get("error") === "true") {
 
-            const loginButton =
-                document.getElementById("loginButton");
-
-            const errorMessage =
-                document.getElementById("errorMessage");
-
-            errorMessage.style.display = "none";
-
-            loginButton.disabled = true;
-            loginButton.textContent = "Logging in...";
-
-            try {
-
-                const response = await fetch(
-                    "/api/users/login",
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/x-www-form-urlencoded"
-                        },
-
-                        body:
-                            "email=" +
-                            encodeURIComponent(email) +
-                            "&password=" +
-                            encodeURIComponent(password)
-                    }
-                );
-
-                await response.text();
-
-                if (response.url.includes("/dashboard")) {
-
-                    localStorage.setItem(
-                        "loggedInEmail",
-                        email
-                    );
-
-                    window.location.href = "/dashboard";
-                    return;
-                }
-
-                errorMessage.style.display = "block";
-
-            } catch (error) {
-
-                console.error(error);
-
-                errorMessage.textContent =
-                    "Something went wrong. Please try again.";
-
-                errorMessage.style.display = "block";
-
-            }
-
-            loginButton.disabled = false;
-            loginButton.textContent = "Login";
-
-        });
+        document.getElementById("errorMessage")
+            .style.display = "block";
+    }
 
 </script>
 
