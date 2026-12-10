@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Medical Assistant</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f9fc;
+            color: #173b5c;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #138dcc;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .chat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .intro {
+            color: #607d8b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        #chatBox {
+            height: 450px;
+            overflow-y: auto;
+            border: 1px solid #d9e6ee;
+            border-radius: 12px;
+            padding: 20px;
+            background: #f8fcff;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background: #e1f3ff;
+            margin-left: 15%;
+        }
+
+        .ai-message {
+            background: #eef7f1;
+            margin-right: 10%;
+        }
+
+        .loading-message {
+            background: #fff8e1;
+            margin-right: 10%;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            border-left: 4px solid #e53935;
+            margin-right: 10%;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        #message {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #b9ccd8;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #message:focus {
+            border-color: #138dcc;
+        }
+
+        button {
+            padding: 14px 25px;
+            background: #138dcc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0d75a8;
+        }
+
+        button:disabled {
+            background: #9bbdcc;
+            cursor: not-allowed;
+        }
+
+        .links {
+            margin-top: 25px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .links a {
+            color: #138dcc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #f0ad00;
+            color: #665500;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="header">
+
+    <h1>🩺 AI Medical Assistant</h1>
+
+</div>
+
+
+<div class="container">
+
+    <div class="chat-card">
+
+        <h2>How can I help you?</h2>
+
+        <p class="intro">
+            Ask your health-related questions and get general educational
+            health information powered by Artificial Intelligence.
+        </p>
+
+
+        <div id="chatBox">
+
+            <div class="message ai-message">
+
+                <div class="label">
+                    🤖 AI Assistant
+                </div>
+
+                <div>
+                    Hello! How can I help you today?
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form id="chatForm">
+
+            <div class="input-area">
+
+                <input
+                        type="text"
+                        id="message"
+                        placeholder="Type your health question..."
+                        autocomplete="off"
+                        required
+                >
+
+                <button type="submit" id="sendButton">
+                    Send
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div class="links">
+
+            <a href="/history">
+                📜 Chat History
+            </a>
+
+            <a href="/dashboard">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="disclaimer">
+
+            ⚠️ <b>Disclaimer:</b>
+            This AI assistant provides general educational health information
+            only and is not a substitute for professional medical advice,
+            diagnosis, or treatment.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    document.getElementById("chatForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const input = document.getElementById("message");
+            const chatBox = document.getElementById("chatBox");
+            const sendButton = document.getElementById("sendButton");
+
+            const message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+
+            // --------------------------------
+            // CHECK USER SESSION
+            // --------------------------------
+
+            try {
+
+                const sessionResponse = await fetch("/dashboard");
+
+                if (sessionResponse.redirected &&
+                    sessionResponse.url.includes("/login")) {
+
+                    alert("Please login first.");
+
+                    window.location.href = "/login";
+
+                    return;
+                }
+
+            } catch (error) {
+
+                console.log("Session check skipped.");
+
+            }
+
+
+            // --------------------------------
+            // USER MESSAGE
+            // --------------------------------
+
+            const userDiv = document.createElement("div");
+
+            userDiv.className = "message user-message";
+
+
+            const userLabel = document.createElement("div");
+
+            userLabel.className = "label";
+
+            userLabel.textContent = "👤 You";
+
+
+            const userText = document.createElement("div");
+
+            userText.textContent = message;
+
+
+            userDiv.appendChild(userLabel);
+
+            userDiv.appendChild(userText);
+
+            chatBox.appendChild(userDiv);
+
+
+            // Clear input
+
+            input.value = "";
+
+
+            // Disable button
+
+            sendButton.disabled = true;
+
+            sendButton.textContent = "Sending...";
+
+
+            // --------------------------------
+            // LOADING MESSAGE
+            // --------------------------------
+
+            const loadingDiv = document.createElement("div");
+
+            loadingDiv.className = "message loading-message";
+
+
+            const loadingLabel = document.createElement("div");
+
+            loadingLabel.className = "label";
+
+            loadingLabel.textContent = "🤖 AI Assistant";
+
+
+            const loadingText = document.createElement("div");
+
+            loadingText.textContent =
+                "Thinking... Please wait. The AI may take a few seconds.";
+
+
+            loadingDiv.appendChild(loadingLabel);
+
+            loadingDiv.appendChild(loadingText);
+
+            chatBox.appendChild(loadingDiv);
+
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+
+            // --------------------------------
+            // 90 SECOND TIMEOUT
+            // --------------------------------
+
+            const controller = new AbortController();
+
+            const timeout = setTimeout(function() {
+
+                controller.abort();
+
+            }, 90000);
+
+
+            try {
+
+                // --------------------------------
+                // SEND MESSAGE
+                // Session automatically sent
+                // No email required
+                // --------------------------------
+
+                const response = await fetch(
+                    "/api/chat?message="
+                    + encodeURIComponent(message),
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        signal: controller.signal
+                    }
+                );
+
+
+                clearTimeout(timeout);
+
+
+                const reply = await response.text();
+
+
+                loadingDiv.remove();
+
+
+                // --------------------------------
+                // AI RESPONSE
+                // --------------------------------
+
+                const aiDiv = document.createElement("div");
+
+                aiDiv.className = "message ai-message";
+
+
+                const aiLabel = document.createElement("div");
+
+                aiLabel.className = "label";
+
+                aiLabel.textContent = "🤖 AI Assistant";
+
+
+                const aiText = document.createElement("div");
+
+                aiText.textContent = reply;
+
+
+                aiDiv.appendChild(aiLabel);
+
+                aiDiv.appendChild(aiText);
+
+                chatBox.appendChild(aiDiv);
+
+
+            } catch (error) {
+
+                clearTimeout(timeout);
+
+                loadingDiv.remove();
+
+
+                const errorDiv = document.createElement("div");
+
+                errorDiv.className = "message error-message";
+
+
+                const errorLabel = document.createElement("div");
+
+                errorLabel.className = "label";
+
+                errorLabel.textContent = "⚠️ AI Assistant";
+
+
+                const errorText = document.createElement("div");
+
+
+                if (error.name === "AbortError") {
+
+                    errorText.textContent =
+                        "The AI is taking too long to respond. Please try again.";
+
+                } else {
+
+                    errorText.textContent =
+                        "Sorry, something went wrong. Please try again.";
+
+                }
+
+
+                errorDiv.appendChild(errorLabel);
+
+                errorDiv.appendChild(errorText);
+
+                chatBox.appendChild(errorDiv);
+
+            }
+
+
+            // Enable button again
+
+            sendButton.disabled = false;
+
+            sendButton.textContent = "Send";
+
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+        });
+
+</script>
+
+</body>
+
+</html>

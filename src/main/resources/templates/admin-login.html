@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Login - AI Medical Assistant</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f5fbff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 900px;
+      max-width: 92%;
+      min-height: 520px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 10px 35px rgba(24, 92, 130, 0.15);
+    }
+
+    .left {
+      background: #168dcc;
+      color: white;
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h1 {
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .left p {
+      line-height: 1.7;
+      opacity: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .feature {
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .right {
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      color: #173f63;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #71879a;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #173f63;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5e5ee;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #168dcc;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      background: #168dcc;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #117bb4;
+    }
+
+    .back {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back a {
+      color: #168dcc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #d9534f;
+      background: #fff1f1;
+      padding: 10px;
+      border-radius: 7px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    @media (max-width: 750px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="left">
+
+    <h1>🩺 AI Medical Assistant</h1>
+
+    <p>
+      Admin Panel provides authorized access to manage
+      users, conversations and healthcare application data.
+    </p>
+
+    <div class="feature">✓ Manage registered users</div>
+    <div class="feature">✓ Monitor chatbot activity</div>
+    <div class="feature">✓ Manage application data</div>
+
+  </div>
+
+
+  <div class="right">
+
+    <h2>Admin Login</h2>
+
+    <p class="subtitle">
+      Sign in to access the admin dashboard
+    </p>
+
+    <div th:if="${param.error}" class="error">
+      Invalid email or password.
+    </div>
+
+    <form action="/admin/login" method="post">
+
+      <label>Email</label>
+      <input type="email"
+             name="email"
+             placeholder="Enter admin email"
+             required>
+
+      <label>Password</label>
+      <input type="password"
+             name="password"
+             placeholder="Enter admin password"
+             required>
+
+      <button type="submit" class="btn">
+        Login as Admin →
+      </button>
+
+    </form>
+
+    <div class="back">
+      <a href="/login">← Back to User Login</a>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

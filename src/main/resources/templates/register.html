@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - AI Medical Chatbot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #eef7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 900px;
+            max-width: 92%;
+            min-height: 560px;
+            background: white;
+            border-radius: 24px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 80, 150, 0.12);
+        }
+
+        /* LEFT SECTION */
+
+        .left-section {
+            width: 45%;
+            background: linear-gradient(145deg, #087ee8, #075bb5);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .left-section h1 {
+            font-size: 38px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.92;
+        }
+
+        .feature {
+            margin-top: 35px;
+        }
+
+        .feature div {
+            margin: 15px 0;
+            font-size: 15px;
+        }
+
+        /* RIGHT SECTION */
+
+        .right-section {
+            width: 55%;
+            padding: 55px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-section h2 {
+            font-size: 30px;
+            color: #12304a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success-box {
+            background: #e9f9ef;
+            border: 1px solid #b7e4c7;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .success-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .success-box h3 {
+            color: #16803c;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ERROR MESSAGE */
+
+        .error-box {
+            background: #fff1f1;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 28px 22px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .error-icon {
+            width: 65px;
+            height: 65px;
+            background: #fee2e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .error-box h3 {
+            color: #b91c1c;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .error-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .error-box strong {
+            color: #b91c1c;
+        }
+
+        /* BUTTONS */
+
+        .action-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #087ee8;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #066ac5;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 11px 20px;
+            color: #087ee8;
+            background: white;
+            border: 1px solid #087ee8;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .secondary-btn:hover {
+            background: #eff6ff;
+        }
+
+        /* FORM */
+
+        form {
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #334e68;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d7e3ee;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #1683e8;
+            box-shadow: 0 0 0 3px rgba(22, 131, 232, 0.1);
+        }
+
+        /* PASSWORD */
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            margin: 0;
+            padding: 5px;
+            background: transparent;
+            color: #087ee8;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .show-password:hover {
+            background: transparent;
+            color: #066ac5;
+        }
+
+        /* CREATE ACCOUNT BUTTON */
+
+        .create-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #087ee8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .create-btn:hover {
+            background: #066ac5;
+        }
+
+        /* LOGIN */
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .login-text a,
+        .home-link {
+            color: #087ee8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-text a:hover,
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+        /* HOME LINK */
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .left-section {
+                padding: 35px;
+            }
+
+            .left-section h1 {
+                font-size: 30px;
+            }
+
+            .feature {
+                margin-top: 20px;
+            }
+
+            .right-section {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-section">
+
+        <div class="logo">
+            🩺 AI Medical Assistant
+        </div>
+
+        <h1>
+            Start Your<br>
+            Health Journey
+        </h1>
+
+        <p>
+            Create your account and get access to
+            your AI-powered medical assistant.
+        </p>
+
+        <div class="feature">
+            <div>✓ AI-Powered Health Assistant</div>
+            <div>✓ ML-Based Symptom Analysis</div>
+            <div>✓ Secure Chat History</div>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-section">
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div id="successMessage"
+             class="success-box"
+             style="display: none;">
+
+            <div class="success-icon">✅</div>
+
+            <h3>Registration Successful!</h3>
+
+            <p>
+                Your account has been created successfully.
+                You can now login to access your medical assistant.
+            </p>
+
+            <a href="/login" class="action-btn">
+                Login Now →
+            </a>
+
+        </div>
+
+
+        <!-- DUPLICATE EMAIL ERROR -->
+
+        <div id="errorMessage"
+             class="error-box"
+             style="display: none;">
+
+            <div class="error-icon">⚠️</div>
+
+            <h3>Account Already Exists!</h3>
+
+            <p>
+                This email is already registered.
+                Please <strong>login</strong> using your existing account.
+                If you want, you can also try another email address.
+            </p>
+
+            <a href="/login" class="action-btn">
+                Login Now →
+            </a>
+
+            <br>
+
+            <button type="button"
+                    class="secondary-btn"
+                    onclick="tryAnotherEmail()">
+                Try Another Email
+            </button>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <div id="registrationForm">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Register to access your medical assistant
+            </p>
+
+            <form action="/api/users/register" method="post">
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <label>Name</label>
+
+                    <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your name"
+                            required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required>
+
+                        <button
+                                type="button"
+                                class="show-password"
+                                id="toggleBtn"
+                                onclick="togglePassword()">
+
+                            👁️
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button type="submit" class="create-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="/login">Login</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HOME -->
+
+        <a href="/" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const toggleBtn =
+            document.getElementById("toggleBtn");
+
+        if (password.type === "password") {
+            password.type = "text";
+            toggleBtn.textContent = "🙈";
+        } else {
+            password.type = "password";
+            toggleBtn.textContent = "👁️";
+        }
+    }
+
+
+    // Try another email
+
+    function tryAnotherEmail() {
+
+        window.history.replaceState(
+            {},
+            document.title,
+            "/register"
+        );
+
+        document.getElementById("errorMessage").style.display = "none";
+
+        document.getElementById("registrationForm").style.display = "block";
+    }
+
+
+    // Registration status messages
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    if (params.get("success") === "true") {
+
+        document.getElementById("successMessage").style.display = "block";
+
+        document.getElementById("registrationForm").style.display = "none";
+
+    } else if (params.get("error") === "exists") {
+
+        document.getElementById("errorMessage").style.display = "block";
+
+        document.getElementById("registrationForm").style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>

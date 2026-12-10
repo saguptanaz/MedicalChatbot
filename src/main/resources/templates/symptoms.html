@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Symptom Checker - Medical Assistant</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f5fbff;
+            color: #173f63;
+            min-height: 100vh;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 72px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #168dcc;
+        }
+
+
+        .logo span {
+            color: #173f63;
+        }
+
+
+        .dashboard-link {
+            text-decoration: none;
+            color: #168dcc;
+            font-weight: bold;
+        }
+
+
+        /* MAIN */
+
+        .container {
+            width: 84%;
+            max-width: 1050px;
+
+            margin: 45px auto;
+        }
+
+
+        /* HEADING */
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+
+        .heading-icon {
+            width: 70px;
+            height: 70px;
+
+            background: #e8f7ff;
+
+            border-radius: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 35px;
+
+            margin: 0 auto 18px;
+        }
+
+
+        .heading h1 {
+            font-size: 36px;
+            color: #173f63;
+
+            margin-bottom: 10px;
+        }
+
+
+        .heading h1 span {
+            color: #168dcc;
+        }
+
+
+        .heading p {
+            color: #607d95;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+
+        /* CHECKER */
+
+        .checker-box {
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                    0 8px 30px rgba(24, 92, 130, 0.10);
+
+            border: 1px solid #e5f2f9;
+        }
+
+
+        .checker-box h2 {
+            font-size: 23px;
+            color: #173f63;
+
+            margin-bottom: 8px;
+        }
+
+
+        .instruction {
+            color: #71869a;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* SYMPTOMS GRID */
+
+        .symptoms {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+
+        /* SYMPTOM BUTTON */
+
+        .symptom {
+            border: 1px solid #dcebf4;
+
+            border-radius: 12px;
+
+            padding: 18px 20px;
+
+            background: #fbfdff;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+
+            transition: all 0.2s ease;
+
+            user-select: none;
+        }
+
+
+        .symptom:hover {
+            border-color: #168dcc;
+
+            background: #f2faff;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* CHECKBOX */
+
+        .symptom input {
+            width: 19px;
+            height: 19px;
+
+            margin-right: 13px;
+
+            cursor: pointer;
+
+            accent-color: #168dcc;
+
+            flex-shrink: 0;
+        }
+
+
+        /* TEXT */
+
+        .symptom-text {
+            font-size: 16px;
+
+            font-weight: 600;
+
+            color: #34566f;
+
+            cursor: pointer;
+        }
+
+
+        /* SELECTED */
+
+        .symptom:has(input:checked) {
+            border-color: #168dcc;
+
+            background: #eef9ff;
+
+            box-shadow:
+                    0 3px 10px rgba(22, 141, 204, 0.08);
+        }
+
+
+        .symptom:has(input:checked) .symptom-text {
+            color: #0877b5;
+        }
+
+
+        /* CHECK BUTTON */
+
+        .check-btn {
+            width: 100%;
+
+            margin-top: 28px;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #168dcc;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .check-btn:hover {
+            background: #117bb4;
+        }
+
+
+        .check-btn:active {
+            transform: scale(0.99);
+        }
+
+
+        /* LOADING */
+
+        .loading {
+            display: none;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #168dcc;
+
+            font-weight: bold;
+        }
+
+
+        /* RESULT */
+
+        #result {
+            margin-top: 25px;
+        }
+
+
+        .result-box {
+            background: #eef9ff;
+
+            border: 1px solid #bfe5f7;
+
+            border-radius: 15px;
+
+            padding: 25px;
+        }
+
+
+        .result-box h2 {
+            color: #0877b5;
+
+            margin-bottom: 10px;
+        }
+
+
+        .result-box p {
+            color: #536f83;
+
+            line-height: 1.6;
+        }
+
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            margin-top: 30px;
+
+            background: #fff8e8;
+
+            border-left: 5px solid #f0b429;
+
+            padding: 18px 20px;
+
+            border-radius: 8px;
+
+            color: #725b28;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        /* BACK */
+
+        .back {
+            text-align: center;
+
+            margin-top: 25px;
+        }
+
+
+        .back a {
+            text-decoration: none;
+
+            color: #168dcc;
+
+            font-weight: bold;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+
+            .container {
+                width: 92%;
+            }
+
+
+            .symptoms {
+                grid-template-columns: 1fr;
+            }
+
+
+            .checker-box {
+                padding: 25px;
+            }
+
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🩺 <span>AI Medical</span> Assistant
+    </div>
+
+
+    <a href="/dashboard" class="dashboard-link">
+        Dashboard
+    </a>
+
+</nav>
+
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+
+    <!-- HEADING -->
+
+    <div class="heading">
+
+        <div class="heading-icon">
+            🧠
+        </div>
+
+
+        <h1>
+            AI <span>Symptom Checker</span>
+        </h1>
+
+
+        <p>
+            Select the symptoms you are experiencing and get an
+            educational prediction from our Machine Learning system.
+        </p>
+
+    </div>
+
+
+
+    <!-- CHECKER BOX -->
+
+    <div class="checker-box">
+
+
+        <h2>
+            Select Your Symptoms
+        </h2>
+
+
+        <p class="instruction">
+            Click on any symptom box to select or unselect it.
+        </p>
+
+
+
+        <form id="symptomForm">
+
+
+            <div class="symptoms">
+
+
+                <!-- FEVER -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="fever"
+                    >
+
+                    <span class="symptom-text">
+                        Fever
+                    </span>
+
+                </label>
+
+
+
+                <!-- COUGH -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="cough"
+                    >
+
+                    <span class="symptom-text">
+                        Cough
+                    </span>
+
+                </label>
+
+
+
+                <!-- HEADACHE -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="headache"
+                    >
+
+                    <span class="symptom-text">
+                        Headache
+                    </span>
+
+                </label>
+
+
+
+                <!-- BODY PAIN -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="bodyPain"
+                    >
+
+                    <span class="symptom-text">
+                        Body Pain
+                    </span>
+
+                </label>
+
+
+
+                <!-- SORE THROAT -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="soreThroat"
+                    >
+
+                    <span class="symptom-text">
+                        Sore Throat
+                    </span>
+
+                </label>
+
+
+
+                <!-- FATIGUE -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="fatigue"
+                    >
+
+                    <span class="symptom-text">
+                        Fatigue
+                    </span>
+
+                </label>
+
+
+
+                <!-- RUNNY NOSE -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="runnyNose"
+                    >
+
+                    <span class="symptom-text">
+                        Runny Nose
+                    </span>
+
+                </label>
+
+
+
+                <!-- NAUSEA -->
+
+                <label class="symptom">
+
+                    <input
+                            type="checkbox"
+                            value="nausea"
+                    >
+
+                    <span class="symptom-text">
+                        Nausea
+                    </span>
+
+                </label>
+
+
+            </div>
+
+
+
+            <!-- CHECK BUTTON -->
+
+            <button
+                    type="submit"
+                    class="check-btn"
+                    id="checkButton"
+            >
+                🔍 Check Symptoms
+            </button>
+
+
+        </form>
+
+
+
+        <!-- LOADING -->
+
+        <div id="loading" class="loading">
+
+            Analyzing your symptoms using
+            Machine Learning...
+
+        </div>
+
+
+
+        <!-- RESULT -->
+
+        <div id="result"></div>
+
+
+
+        <!-- DISCLAIMER -->
+
+        <div class="disclaimer">
+
+            ⚕️ <strong>Medical Disclaimer:</strong>
+
+            This symptom checker provides an ML-based educational
+            prediction only. It is not a medical diagnosis and should
+            not replace professional medical advice. If you have
+            serious or emergency symptoms, seek urgent medical care.
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- BACK -->
+
+    <div class="back">
+
+        <a href="/dashboard">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* FORM */
+
+    document
+        .getElementById("symptomForm")
+        .addEventListener("submit", async function(event) {
+
+
+            event.preventDefault();
+
+
+            /* GET CHECKBOXES */
+
+            const checkboxes =
+                document.querySelectorAll(
+                    '#symptomForm input[type="checkbox"]'
+                );
+
+
+            const symptoms = [];
+
+
+            checkboxes.forEach(function(checkbox) {
+
+                symptoms.push(
+                    checkbox.checked ? 1 : 0
+                );
+
+            });
+
+
+            /* CHECK IF USER SELECTED ANY SYMPTOM */
+
+            const hasSymptom =
+                symptoms.some(function(value) {
+                    return value === 1;
+                });
+
+
+            if (!hasSymptom) {
+
+                document.getElementById("result").innerHTML =
+
+                    '<div class="result-box">' +
+
+                    '<h2>Please Select a Symptom</h2>' +
+
+                    '<p>' +
+                    'Please select at least one symptom before checking.' +
+                    '</p>' +
+
+                    '</div>';
+
+                return;
+            }
+
+
+
+            /* ELEMENTS */
+
+            const loading =
+                document.getElementById("loading");
+
+
+            const result =
+                document.getElementById("result");
+
+
+            const button =
+                document.getElementById("checkButton");
+
+
+
+            /* LOADING */
+
+            loading.style.display = "block";
+
+            result.innerHTML = "";
+
+            button.disabled = true;
+
+            button.innerText =
+                "🔄 Analyzing Symptoms...";
+
+
+
+            try {
+
+
+                /* SEND TO JAVA BACKEND */
+
+                const response = await fetch(
+                    "/api/symptoms/predict",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            symptoms: symptoms
+                        })
+                    }
+                );
+
+
+
+                /* ERROR */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Prediction request failed"
+                    );
+
+                }
+
+
+
+                /* RESPONSE */
+
+                const data =
+                    await response.json();
+
+
+
+                /* SHOW RESULT */
+
+                result.innerHTML =
+
+                    '<div class="result-box">' +
+
+                    '<h2>Possible Condition: ' +
+                    data.possible_condition +
+                    '</h2>' +
+
+                    '<p>' +
+                    data.message +
+                    '</p>' +
+
+                    '</div>';
+
+
+            }
+
+
+            catch (error) {
+
+
+                result.innerHTML =
+
+                    '<div class="result-box">' +
+
+                    '<h2>Unable to Get Prediction</h2>' +
+
+                    '<p>' +
+
+                    'The ML service could not process your request. ' +
+                    'Please make sure the Python ML service is running ' +
+                    'and try again.' +
+
+                    '</p>' +
+
+                    '</div>';
+
+            }
+
+
+            finally {
+
+
+                loading.style.display = "none";
+
+                button.disabled = false;
+
+                button.innerText =
+                    "🔍 Check Symptoms";
+
+            }
+
+
+        });
+
+
+</script>
+
+
+</body>
+
+</html>

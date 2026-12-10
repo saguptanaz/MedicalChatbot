@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP - AI Medical Chatbot</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef7ff;
+    }
+
+    .container {
+      width: 430px;
+      max-width: 92%;
+      padding: 40px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(0, 80, 150, 0.12);
+    }
+
+    h2 {
+      color: #12304a;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #718096;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334e68;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d7e3ee;
+      border-radius: 9px;
+      font-size: 20px;
+      letter-spacing: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #087ee8;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      background: #087ee8;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #066ac5;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #087ee8;
+      text-decoration: none;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .error {
+      background: #feecec;
+      color: #c62828;
+      border: 1px solid #f5c6c6;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Verify OTP</h2>
+
+  <p>
+    We have sent a 6-digit OTP to your registered email.
+    Enter it below to continue.
+  </p>
+
+  <!-- Error Notification -->
+  <div id="errorMessage" class="message error"
+       role="alert" aria-live="polite">
+  </div>
+
+  <form action="/api/users/verify-otp" method="post">
+
+    <label for="otp">Enter OTP</label>
+
+    <input
+            type="text"
+            id="otp"
+            name="otp"
+            placeholder="000000"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            required>
+
+    <button type="submit">Verify OTP</button>
+
+  </form>
+
+  <a href="/forgot-password" class="back">← Back</a>
+
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get("error");
+  const errorBox = document.getElementById("errorMessage");
+
+  if (error === "invalidotp") {
+
+    errorBox.textContent =
+            "Incorrect OTP! Please enter the correct OTP and try again.";
+
+    errorBox.style.display = "block";
+
+  } else if (error === "expired") {
+
+    errorBox.textContent =
+            "OTP has expired. Please request a new OTP.";
+
+    errorBox.style.display = "block";
+  }
+</script>
+
+</body>
+</html>

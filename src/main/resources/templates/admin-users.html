@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users - AI Medical Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5fbff;
+            color: #173f63;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #168dcc;
+        }
+
+        .logo span {
+            color: #173f63;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #168dcc;
+            font-weight: bold;
+        }
+
+        /* Main */
+
+        .container {
+            width: 84%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heading h1 span {
+            color: #168dcc;
+        }
+
+        .heading p {
+            color: #607d95;
+            font-size: 16px;
+        }
+
+        /* Count */
+
+        .count {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #e8f7ff;
+            color: #168dcc;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Search */
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #d7e8f2;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .search-box input:focus {
+            border-color: #168dcc;
+            box-shadow: 0 0 0 3px rgba(22, 141, 204, 0.10);
+        }
+
+        /* Table */
+
+        .table-box {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(24, 92, 130, 0.10);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #e8f7ff;
+            color: #173f63;
+            padding: 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #edf3f7;
+            color: #607d95;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Delete Button */
+
+        .delete-btn {
+            border: none;
+            background: #ffecec;
+            color: #d9534f;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #ffdede;
+        }
+
+        /* Empty */
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #71879a;
+        }
+
+        .empty h3 {
+            margin: 10px 0;
+        }
+
+        .empty p {
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            th,
+            td {
+                padding: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🩺 <span>AI Medical</span> Assistant
+    </div>
+
+    <a href="/admin/dashboard" class="back">
+        ← Dashboard
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>
+            Manage <span>Users</span>
+        </h1>
+
+        <p>
+            Search and manage registered users of the AI Medical Assistant.
+        </p>
+
+    </div>
+
+
+    <div class="count">
+        Total Users:
+        <span th:text="${users.size()}">0</span>
+    </div>
+
+
+    <!-- Search User -->
+
+    <div class="search-box">
+
+        <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search user by name or email..."
+                onkeyup="searchUsers()">
+
+    </div>
+
+
+    <div class="table-box">
+
+        <table th:if="${!users.isEmpty()}">
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <tr th:each="user : ${users}">
+
+                <td th:text="${user.id}">
+                    1
+                </td>
+
+                <td th:text="${user.name}">
+                    User Name
+                </td>
+
+                <td th:text="${user.email}">
+                    user@email.com
+                </td>
+
+                <td>
+
+                    <form
+                            th:action="@{'/admin/users/delete/' + ${user.id}}"
+                            method="post"
+                            onsubmit="return confirm('Are you sure you want to delete this user?');">
+
+                        <button
+                                type="submit"
+                                class="delete-btn">
+
+                            🗑️ Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <div class="empty" th:if="${users.isEmpty()}">
+
+            👥
+
+            <h3>No registered users yet</h3>
+
+            <p>
+                Users will appear here after registration.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Search Script -->
+
+<script>
+
+    function searchUsers() {
+
+        let input = document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let rows = document.querySelectorAll("tbody tr");
+
+        rows.forEach(function(row) {
+
+            let name = row.cells[1]
+                .textContent
+                .toLowerCase();
+
+            let email = row.cells[2]
+                .textContent
+                .toLowerCase();
+
+            if (name.includes(input) || email.includes(input)) {
+
+                row.style.display = "";
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - AI Medical Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5fbff;
+            color: #173f63;
+        }
+
+        /* =========================
+           NAVBAR
+           ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #168dcc;
+        }
+
+        .logo span {
+            color: #173f63;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-link {
+            text-decoration: none;
+            color: #173f63;
+            font-weight: bold;
+        }
+
+        .profile-link:hover {
+            color: #168dcc;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #168dcc;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            color: #117bb4;
+        }
+
+        /* =========================
+           MAIN
+           ========================= */
+
+        .container {
+            width: 84%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            color: #173f63;
+        }
+
+        .welcome h1 .user-name {
+            color: #168dcc;
+        }
+
+        .welcome h1 .dashboard-text {
+            color: #173f63;
+        }
+
+        .welcome p {
+            color: #607d95;
+            font-size: 17px;
+        }
+
+        /* =========================
+           CARDS
+           ========================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(24, 92, 130, 0.10);
+            border: 1px solid #e5f2f9;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(24, 92, 130, 0.16);
+        }
+
+        .icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: #e8f7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #173f63;
+        }
+
+        .card p {
+            color: #647f94;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #168dcc;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #117bb4;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            text-decoration: none;
+            border: 2px solid #168dcc;
+            color: #168dcc;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn-outline:hover {
+            background: #168dcc;
+            color: white;
+        }
+
+        /* =========================
+           DISCLAIMER
+           ========================= */
+
+        .disclaimer {
+            margin-top: 35px;
+            background: #fff8e8;
+            border-left: 5px solid #f0b429;
+            padding: 18px 20px;
+            border-radius: 8px;
+            color: #725b28;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+           ========================= */
+
+        @media (max-width: 850px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .nav-right {
+                gap: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<!-- =========================
+     NAVBAR
+     ========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🩺 <span>AI Medical</span> Assistant
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/profile" class="profile-link">
+            👤 My Profile
+        </a>
+
+        <a href="/api/users/logout" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN CONTENT
+     ========================= -->
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>
+
+            Welcome,
+
+            <span class="user-name"
+                  th:text="${session.userName}">
+                User
+            </span>
+
+            <span class="dashboard-text">
+                to your Health Dashboard
+            </span>
+
+        </h1>
+
+        <p>
+            Choose a service below to get started with your
+            AI-powered healthcare assistant.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         FEATURE CARDS
+         ========================= -->
+
+    <div class="cards">
+
+
+        <!-- AI CHAT -->
+
+        <div class="card">
+
+            <div class="icon">
+                🤖
+            </div>
+
+            <h2>
+                AI Medical Chat
+            </h2>
+
+            <p>
+                Ask health-related questions and receive general
+                educational health information using Artificial Intelligence.
+            </p>
+
+            <a href="/chat" class="btn">
+                Start Chat →
+            </a>
+
+        </div>
+
+
+        <!-- ML SYMPTOM CHECKER -->
+
+        <div class="card">
+
+            <div class="icon">
+                🧠
+            </div>
+
+            <h2>
+                ML Symptom Checker
+            </h2>
+
+            <p>
+                Select your symptoms and get an educational prediction
+                from our Machine Learning system.
+            </p>
+
+            <a href="/symptoms" class="btn">
+                Check Symptoms →
+            </a>
+
+        </div>
+
+
+        <!-- CHAT HISTORY -->
+
+        <div class="card">
+
+            <div class="icon">
+                📋
+            </div>
+
+            <h2>
+                Chat History
+            </h2>
+
+            <p>
+                View your previous conversations and review the
+                health information provided by the AI assistant.
+            </p>
+
+            <a href="/history" class="btn-outline">
+                View History →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         DISCLAIMER
+         ========================= -->
+
+    <div class="disclaimer">
+
+        ⚕️ <strong>Medical Disclaimer:</strong>
+
+        This application provides general educational health information
+        and ML-based predictions only. It does not provide a medical
+        diagnosis or replace professional medical advice. Please consult
+        a qualified healthcare professional for medical concerns.
+
+    </div>
+
+</div>
+
+</body>
+</html>
